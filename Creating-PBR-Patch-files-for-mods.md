@@ -46,7 +46,7 @@ Also, anywhere you see something like `[texture-name]`, that's a stand in for th
 
    To go back to the normal outliner view, click the file icon that has replaced the photo icon and select View Layer.
 
-#### For each material that references a unique texture, we'll have to create a patch, following steps 4-9:</b>
+<b> For each material that references a unique texture, we'll have to create a patch, following steps 4-9:</b>
 
 4. <b>Create a folder called `[texture-name]` in the `[mod-name]/[texture-category]` folder,<br>
    and create a Masks folder inside of that folder.</b>
