@@ -22,7 +22,7 @@ Finally, before I get into it, I've tried to document the process as well as I c
 but these steps will likely make much more sense if you browse the patcher files as examples.
 Also, anywhere you see something like `[texture-name]`, that's a stand in for the actually texture-name or other item that you are workign with.
 
-### The general steps:
+### The general steps
 
 1. <b>Get the model name of a given part.</b><br>
    I find the easiest way to do this is to open the ModuleManger.ConfigCache file in the KSP GameData directory.<br>
