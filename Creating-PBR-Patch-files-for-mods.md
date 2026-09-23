@@ -8,7 +8,7 @@ Essentially, there are 7 textures that need to be generated, which are then pack
 - The modified Diffuse and Glossy textures are packed into an Albedo texture, usually with an `-a` suffix.
 - The Metal map goes into it's own texture with a `-m` suffix.
 - Lastly, the Team color texture packs the Primary and Secondary color maps into the red and green channels respectively,
-  as well as a modified Glossy and metal maps that are adjusted in the areas where the primary and secondary channels have white pixels.
+  as well as a modified Glossy and metal maps that are adjusted in the areas where the primary and secondary channels have white pixels. This one uses a `-tc` suffix by convention.
 
 You'll want to edit various parts of the source images to make things look better with PBR rendering.
 The following is by no means a definitive how to, but I find that following the following guidelines gives me decent results:
