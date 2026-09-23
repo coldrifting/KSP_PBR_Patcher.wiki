@@ -1,6 +1,6 @@
 # Creating PBR Patch files for mods
 
-### Background info. 
+### Background info
 I recommend checking the following [link](https://github.com/Tantares/Resurfaced/wiki/Quick-and-Dirty-PBR-(with-Team-Color)) 
 for a refresher on how the Resurfaced/Technicolor PBR system works.
 
