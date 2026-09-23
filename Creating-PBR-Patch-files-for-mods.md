@@ -20,7 +20,7 @@ The following is by no means a definitive how to, but I find that following the 
 
 Finally, before I get into it, I've tried to document the process as well as I can given the time available to me, 
 but these steps will likely make much more sense if you browse the patcher files as examples.
-Also, anywhere you see something like `[texture-name]`, that's a stand in for the actually texture-name or other item that you are workign with.
+Also, anywhere you see something like `[texture-name]`, that's a stand in for the actually texture-name or other item that you are working with.
 
 ### The general steps
 
