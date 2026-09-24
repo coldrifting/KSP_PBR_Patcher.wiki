@@ -92,126 +92,126 @@ Also, anywhere you see something like `[texture-name]`, that's a stand in for th
    <b>Here's an example below:</b>
 
    ```yaml
-  # The width and height of the texture
-  size: [512, 512] 
-  
-  # A texture group
-  color_primary: 
-  
-  # An effect
-  - fill:
-    # Loaded images always have an extension
-    # PNG files are searched for in the Fill subfolder, not the Masks subfolder
-   image: ReStock/Assets/Coupling/restock-airlock-inflatable-1.dds
-  
-   # Which channels to use when loading an image. 
-   # When loading PNG images, set to rgba to use the alpha channel as the mask
-   channels: rgb
-  
-  # Where should this effect be applied to
-   mask: color_primary
-  
-  - curves:
-   points: [ [44, 160], [114, 236] ]
-   mask: color_primary # Masks are listed without the .SVG extension. Add an exclamation point to a mask to invert it
-  
-  color_secondary:
-  - fill:
-   image: ReStock/Assets/Coupling/restock-airlock-inflatable-1.dds
-   channels: rgb
-   mask: color_secondary
-  
-  - curves:
-   points: [ [20, 128], [64, 230] ]
-   mask: color_secondary
-  
-  diffuse:
-  - fill:
-   image: ReStock/Assets/Coupling/restock-airlock-inflatable-1.dds
-   channels: rgb
-  
-  - saturation:
-   percent: 0
-   mask: window
-   invert_masks: True # Inverts the final resulting mask from a single mask or a group of mask files
-  
-  - saturation:
-   percent: 120
-   mask: window
-  
-  - curves:
-   points: [ [64, 160] ]
-   mask: metal_1
-  
-  - curves:
-   points: [ [64, 96] ]
-   mask: metal_2
-  
-  - curves:
-   points: [ [64, 128] ]
-   mask: metal_3
-  
-  - curves:
-   points: [ [64, 85] ]
-   masks: 
-   - color_primary
-   - color_secondary
-  
-  gloss:
-  - fill:
-   image: ReStock/Assets/Coupling/restock-airlock-inflatable-1.dds
-   channels: a
-  
-  - curves:
-   points: [ [64, 128] ]
-   mask: metal_4
-  
-  - curves:
-   points: [ [40, 128], [90, 192], [255, 225] ]
-   mask: metal_5
-  
-  - curves:
-   points: [ [40, 128], [128, 232] ]
-   mask: metal_2
-  
-  - curves:
-   points: [ [30, 128], [100, 230] ]
-   masks:
-   - metal_1
-   - metal_4
-   - color_secondary
-  
-  - curves:
-   points: [ [10, 128], [27, 207], [64, 235] ]
-   mask: color_primary
-  
-  gloss_alt:
-  - copy:
-    group: gloss
-  
-  - brightness:
-   percent: 50
-   masks: 
-   - color_primary
-   - color_secondary
-  
-  metal:
-  - fill:
-   color: white
-  
-  - fill:
-   color: black
-   mask: window
-  
-  metal_alt:
-  - copy:
-   group: metal
-  
-  - fill:
-   color: black
-   masks: 
-   - color_primary
-   - color_secondary
+   # The width and height of the texture
+   size: [512, 512] 
+   
+   # A texture group
+   color_primary: 
+   
+   # An effect
+   - fill:
+     # Loaded images always have an extension
+     # PNG files are searched for in the Fill subfolder, not the Masks subfolder
+    image: ReStock/Assets/Coupling/restock-airlock-inflatable-1.dds
+   
+    # Which channels to use when loading an image. 
+    # When loading PNG images, set to rgba to use the alpha channel as the mask
+    channels: rgb
+   
+   # Where should this effect be applied to
+    mask: color_primary
+   
+   - curves:
+    points: [ [44, 160], [114, 236] ]
+    mask: color_primary # Masks are listed without the .SVG extension. Add an exclamation point to a mask to invert it
+   
+   color_secondary:
+   - fill:
+    image: ReStock/Assets/Coupling/restock-airlock-inflatable-1.dds
+    channels: rgb
+    mask: color_secondary
+   
+   - curves:
+    points: [ [20, 128], [64, 230] ]
+    mask: color_secondary
+   
+   diffuse:
+   - fill:
+    image: ReStock/Assets/Coupling/restock-airlock-inflatable-1.dds
+    channels: rgb
+   
+   - saturation:
+    percent: 0
+    mask: window
+    invert_masks: True # Inverts the final resulting mask from a single mask or a group of mask files
+   
+   - saturation:
+    percent: 120
+    mask: window
+   
+   - curves:
+    points: [ [64, 160] ]
+    mask: metal_1
+   
+   - curves:
+    points: [ [64, 96] ]
+    mask: metal_2
+   
+   - curves:
+    points: [ [64, 128] ]
+    mask: metal_3
+   
+   - curves:
+    points: [ [64, 85] ]
+    masks: 
+    - color_primary
+    - color_secondary
+   
+   gloss:
+   - fill:
+    image: ReStock/Assets/Coupling/restock-airlock-inflatable-1.dds
+    channels: a
+   
+   - curves:
+    points: [ [64, 128] ]
+    mask: metal_4
+   
+   - curves:
+    points: [ [40, 128], [90, 192], [255, 225] ]
+    mask: metal_5
+   
+   - curves:
+    points: [ [40, 128], [128, 232] ]
+    mask: metal_2
+   
+   - curves:
+    points: [ [30, 128], [100, 230] ]
+    masks:
+    - metal_1
+    - metal_4
+    - color_secondary
+   
+   - curves:
+    points: [ [10, 128], [27, 207], [64, 235] ]
+    mask: color_primary
+   
+   gloss_alt:
+   - copy:
+     group: gloss
+   
+   - brightness:
+    percent: 50
+    masks: 
+    - color_primary
+    - color_secondary
+   
+   metal:
+   - fill:
+    color: white
+   
+   - fill:
+    color: black
+    mask: window
+   
+   metal_alt:
+   - copy:
+    group: metal
+   
+   - fill:
+    color: black
+    masks: 
+    - color_primary
+    - color_secondary
    ```
 
    Note that there are 7 main texture groups:
@@ -291,7 +291,8 @@ Also, anywhere you see something like `[texture-name]`, that's a stand in for th
 
 If you need to, there's also a model patcher you can run against source file models to adjust things such as uvs, normals, materials, and even transfer triangles from one transform to another, but most files shouldn't need this. If you're interested, here's some config files that do a few different things to give you an idea of what you can do: 
 - `Data/RestockPBR_Patch/Models/Command/restock-pbr-cockpit-mk2-1.yaml`
-  - Fixing normals so that smooth surfaces look nice, and transferring triangles from one mesh to another so that heat tiles look right in the thumbnail
+  - Fixing normals so that smooth surfaces look nice, <br>
+    and transferring triangles from one mesh to another so that heat tiles look right in the thumbnail
 - `Data/RestockPBR_Patch/Models/Command/restock-mk2-pod.yaml`
   - Removing a transform so that ModulePartVariants can be removed
 - `Data/RestockPBR_Patch/Models/Aero/restock-pbr-intake-mk2-ramp-1.yaml`
