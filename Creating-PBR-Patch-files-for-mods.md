@@ -48,7 +48,7 @@ Also, anywhere you see something like `[texture-name]`, that's a stand in for th
 
 <b> For each material that references a unique texture, we'll have to create a patch, following steps 4-9:</b>
 
-4. <b>Create a folder called `[texture-name]` in the `[mod-name]/[texture-category]` folder,<br>
+4. <b>Create a folder called `[texture-name]` in the `Data/[mod-name]/Textures/[texture-category]` folder,<br>
    and create a Masks folder inside of that folder.</b>
 
 5. <b>Split the dds source texture (located in the same folder as the model) into RGB (Diffuse) and A (Glossy) channels.</b><br>
@@ -64,11 +64,11 @@ Also, anywhere you see something like `[texture-name]`, that's a stand in for th
    Once that's done, load the glossy image as well, and create any masks you think you'll need for the diffuse, glossy, and metal maps.<br>
    These mask files should cover anywhere where you think you'll need to make selective edits to the original textures.
 
-7. <b>Save the masks you created in the previous step as SVG files inside the `[mod-name]/[texture-category]/[texture-name]/Masks` folder</b><br>
+7. <b>Save the masks you created in the previous step as SVG files inside the `Data/[mod-name]/Textures/[texture-category]/[texture-name]/Masks` folder</b><br>
    If you use Inkscape, you can save as a plain SVG to reduce the file size. 
 
-   You can also save PNG files inside `[mod-name]/[texture-category]/[texture-name]/Fill`, if what you need to do can't be done with vector graphics.
-   Try to keep the amount of pixels minimal to avoid copying other assets wholesale and potential infringing on the source mod's license
+   You can also save PNG files inside `Data/[mod-name]/Textures/[texture-category]/[texture-name]/Fill`, if what you need to do can't be done with vector graphics.
+   Try to keep the number of pixels minimal to avoid copying other assets wholesale and potential infringing on the source mod's license
 
 8. <b>Once your masks are created, load the diffuse image into an image editor and import the SVG as a new layer.</b><br>
    If you're using [Paint.Net](https://paint.net/), I recommend installing the [SVG plugin](https://github.com/otuncelli/Scalable-Vector-Graphics-Plugin-for-Paint.NET/releases/latest).
@@ -87,137 +87,134 @@ Also, anywhere you see something like `[texture-name]`, that's a stand in for th
    I recommend naming your layers to the effect you used, along with any relevant parameters, to make transferring to the patcher easier.
 
 9. <b>Now it's time to make the actual patcher for this texture.</b><br>
-   Create a YAML file called `[texture-name].yaml` inside `[mod-name]/[texture-category]/[texture-name]`,<br>
+   Create a YAML file called `[texture-name].yaml` inside `Data/[mod-name]/Textures/[texture-category]/[texture-name]`,<br>
    and inside it, add the size of the image, and for each texture group, list your operations, with any masks applied to them.<br>
    <b>Here's an example below:</b>
 
    ```yaml
-   # Assets can have both texture and model config sections defined
-   # See the end of this article for more details on the model section
-   texture:
-     # The width and height of the texture
-     size: [512, 512] 
-   
-     # A texture group
-     color_primary: 
-
-       # An effect
-     - fill:
-          # Loaded images always have an extension
-          # PNG files are searched for in the Fill subfolder, not the Masks subfolder
-         image: ReStock/Assets/Coupling/restock-airlock-inflatable-1.dds
-
-         # Which channels to use when loading an image. 
-         # When loading PNG images, set to rgba to use the alpha channel as the mask
-         channels: rgb
-
-        # Where should this effect be applied to
-         mask: color_primary
-   
-     - curves:
-         points: [ [44, 160], [114, 236] ]
-         mask: color_primary # Masks are listed without the .SVG extension. Add an exclamation point to a mask to invert it
-   
-     color_secondary:
-     - fill:
-         image: ReStock/Assets/Coupling/restock-airlock-inflatable-1.dds
-         channels: rgb
-         mask: color_secondary
-   
-     - curves:
-         points: [ [20, 128], [64, 230] ]
-         mask: color_secondary
-   
-     diffuse:
-     - fill:
-         image: ReStock/Assets/Coupling/restock-airlock-inflatable-1.dds
-         channels: rgb
-   
-     - saturation:
-         percent: 0
-         mask: window
-         invert_masks: True # Inverts the final resulting mask from a single mask or a group of mask files
-   
-     - saturation:
-         percent: 120
-         mask: window
-   
-     - curves:
-         points: [ [64, 160] ]
-         mask: metal_1
-   
-     - curves:
-         points: [ [64, 96] ]
-         mask: metal_2
-   
-     - curves:
-         points: [ [64, 128] ]
-         mask: metal_3
-   
-     - curves:
-         points: [ [64, 85] ]
-         masks: 
-         - color_primary
-         - color_secondary
-   
-     gloss:
-     - fill:
-         image: ReStock/Assets/Coupling/restock-airlock-inflatable-1.dds
-         channels: a
-   
-     - curves:
-         points: [ [64, 128] ]
-         mask: metal_4
-   
-     - curves:
-         points: [ [40, 128], [90, 192], [255, 225] ]
-         mask: metal_5
-   
-     - curves:
-         points: [ [40, 128], [128, 232] ]
-         mask: metal_2
-   
-     - curves:
-         points: [ [30, 128], [100, 230] ]
-         masks:
-         - metal_1
-         - metal_4
-         - color_secondary
-   
-     - curves:
-         points: [ [10, 128], [27, 207], [64, 235] ]
-         mask: color_primary
-   
-     gloss_alt:
-     - copy:
-          group: gloss
-   
-     - brightness:
-         percent: 50
-         masks: 
-         - color_primary
-         - color_secondary
-   
-     metal:
-     - fill:
-         color: white
-   
-     - fill:
-         color: black
-         mask: window
-   
-     metal_alt:
-     - copy:
-         group: metal
-   
-     - fill:
-         color: black
-         masks: 
-         - color_primary
-         - color_secondary
+  # The width and height of the texture
+  size: [512, 512] 
+  
+  # A texture group
+  color_primary: 
+  
+  # An effect
+  - fill:
+    # Loaded images always have an extension
+    # PNG files are searched for in the Fill subfolder, not the Masks subfolder
+   image: ReStock/Assets/Coupling/restock-airlock-inflatable-1.dds
+  
+   # Which channels to use when loading an image. 
+   # When loading PNG images, set to rgba to use the alpha channel as the mask
+   channels: rgb
+  
+  # Where should this effect be applied to
+   mask: color_primary
+  
+  - curves:
+   points: [ [44, 160], [114, 236] ]
+   mask: color_primary # Masks are listed without the .SVG extension. Add an exclamation point to a mask to invert it
+  
+  color_secondary:
+  - fill:
+   image: ReStock/Assets/Coupling/restock-airlock-inflatable-1.dds
+   channels: rgb
+   mask: color_secondary
+  
+  - curves:
+   points: [ [20, 128], [64, 230] ]
+   mask: color_secondary
+  
+  diffuse:
+  - fill:
+   image: ReStock/Assets/Coupling/restock-airlock-inflatable-1.dds
+   channels: rgb
+  
+  - saturation:
+   percent: 0
+   mask: window
+   invert_masks: True # Inverts the final resulting mask from a single mask or a group of mask files
+  
+  - saturation:
+   percent: 120
+   mask: window
+  
+  - curves:
+   points: [ [64, 160] ]
+   mask: metal_1
+  
+  - curves:
+   points: [ [64, 96] ]
+   mask: metal_2
+  
+  - curves:
+   points: [ [64, 128] ]
+   mask: metal_3
+  
+  - curves:
+   points: [ [64, 85] ]
+   masks: 
+   - color_primary
+   - color_secondary
+  
+  gloss:
+  - fill:
+   image: ReStock/Assets/Coupling/restock-airlock-inflatable-1.dds
+   channels: a
+  
+  - curves:
+   points: [ [64, 128] ]
+   mask: metal_4
+  
+  - curves:
+   points: [ [40, 128], [90, 192], [255, 225] ]
+   mask: metal_5
+  
+  - curves:
+   points: [ [40, 128], [128, 232] ]
+   mask: metal_2
+  
+  - curves:
+   points: [ [30, 128], [100, 230] ]
+   masks:
+   - metal_1
+   - metal_4
+   - color_secondary
+  
+  - curves:
+   points: [ [10, 128], [27, 207], [64, 235] ]
+   mask: color_primary
+  
+  gloss_alt:
+  - copy:
+    group: gloss
+  
+  - brightness:
+   percent: 50
+   masks: 
+   - color_primary
+   - color_secondary
+  
+  metal:
+  - fill:
+   color: white
+  
+  - fill:
+   color: black
+   mask: window
+  
+  metal_alt:
+  - copy:
+   group: metal
+  
+  - fill:
+   color: black
+   masks: 
+   - color_primary
+   - color_secondary
    ```
 
-   Note that their are 7 main groups:
+   Note that there are 7 main texture groups:
    - color_primary
    - color_secondary
    - diffuse
@@ -225,7 +222,7 @@ Also, anywhere you see something like `[texture-name]`, that's a stand in for th
    - gloss_alt
    - metal
    - metal_alt
-   and they run in that order.
+   and they run in that order (important if you wish to use the copy function to copy a previously ran group!).
    
    If you just have 1 mask, you can set the mask key, but if you have multiple you want to apply to a single operation, 
    you'll need to use the masks key with a list of masks prefixed with a dash, as seen above.
@@ -235,7 +232,7 @@ Also, anywhere you see something like `[texture-name]`, that's a stand in for th
    Once you're satisfied, you're done with the image part!
 
 10. <b>Finally, you'll need to apply the created textures to the part</b><br>
-    In `[Mod-Name]/Materials/[texture-category].yaml` (Creating the file if it doesn't exist), <br>
+    In `Data/[Mod-Name]/Materials/[texture-category].yaml` (Creating the file if it doesn't exist), <br>
     add a material section, and then add a part section referencing 1 or more materials:<br>
     <b>For example:</b>
     ```yaml
@@ -292,7 +289,10 @@ Also, anywhere you see something like `[texture-name]`, that's a stand in for th
 
 ### P.S. - Model Adjustments
 
-If you need to, there's also a model patcher you can run against source file models to adjust things such as uvs, normals, materials, and even transfer triangles from one transform to another, but most files shouldn't need this. 
-If you're interested, check out `RestockPBR_Patch/Resources/Assets/Aero/restock-pbr-intake-mk2-ramp-1/restock-pbr-intake-mk2-ramp-1.yaml`
-(or `RestockPBR_Patch/Resources/Assets/Command/restock-mk2-pod/restock-mk2-pod.yaml` for a simpler example)
-to get an idea of what it's capable of, and/or check out the python patcher source code.
+If you need to, there's also a model patcher you can run against source file models to adjust things such as uvs, normals, materials, and even transfer triangles from one transform to another, but most files shouldn't need this. If you're interested, here's some config files that do a few different things to give you an idea of what you can do: 
+- `Data/RestockPBR_Patch/Models/Command/restock-pbr-cockpit-mk2-1.yaml`
+  - Fixing normals so that smooth surfaces look nice, and transferring triangles from one mesh to another so that heat tiles look right in the thumbnail
+- `Data/RestockPBR_Patch/Models/Command/restock-mk2-pod.yaml`
+  - Removing a transform so that ModulePartVariants can be removed
+- `Data/RestockPBR_Patch/Models/Aero/restock-pbr-intake-mk2-ramp-1.yaml`
+  - A very complicated config with added support for multiple heat tile variants
