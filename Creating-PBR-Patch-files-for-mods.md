@@ -113,7 +113,9 @@ Also, anywhere you see something like `[texture-name]`, that's a stand in for th
    
    - curves:
     points: [ [44, 160], [114, 236] ]
-    mask: color_primary # Masks are listed without the .SVG extension. Add an exclamation point to a mask to invert it
+    # Masks are listed without the .SVG extension
+    # Add a single exclamation point to the end of a mask name to invert it
+    mask: color_primary
    
    color_secondary:
    - fill:
