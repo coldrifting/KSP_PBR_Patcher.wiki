@@ -73,14 +73,14 @@ Also, anywhere you see something like `[texture-name]` with brackets, that's a s
    - Noise (Add monochromatic noise with a set coverage percentage and intensity)
 
 6. <b>Load the diffuse image into a SVG image editor, and create your masks</b><br>
-   Now we need to make an SVG file that will contain the masks the define where we want to apply our edits to the source texture.<br>
+   Now we need to make an SVG file that will contain the masks the define where we want to apply our edits to the source texture.
    In an SVG editor like Inkscape, load the diffuse and glossy images as references and make objects 
    representing each mask you will need for each individual edit to the texture.
    To make them easier to distinguish, you can assign different colors, 
    and the patcher will replace the fill and/or stroke of each mask with white by default.<br>
    If you need to, you can also embed PNG raster image data inside the SVG file, but try to avoid these if possible,
    to avoid blowing up the file size and potential infringement of the source mod's license.
-   When you're done creating masks, save the SVG file with the name `[texture-name]` inside the `Source/[mod-name]/texture/[texture-cateogry]` folder.
+   When you're done creating masks, save the SVG file with the name `[texture-name]` inside the `Source/[mod-name]/Textures/[texture-cateogry]` folder.
 
 7. <b>Now it's time to make the actual patcher for this texture.</b><br>
    Create a YAML file called `[texture-name].yaml` next to the SVG file with the same name,<br>
