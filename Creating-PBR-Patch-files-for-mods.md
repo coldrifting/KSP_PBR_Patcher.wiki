@@ -202,6 +202,7 @@ Also, anywhere you see something like `[texture-name]` with brackets, that's a s
    - gloss_alt
    - metal
    - metal_alt
+
    and they run in that order (important if you wish to use the copy function to copy a previously ran group!).
 
    Finally, run the patcher and compare the image results 
