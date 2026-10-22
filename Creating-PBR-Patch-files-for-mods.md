@@ -216,7 +216,7 @@ Also, anywhere you see something like `[texture-name]` with brackets, that's a s
    Now we need to tell the game to use our new textures by patching the part's model file.
 
    Create a YAML file with the same name as the model you want to patch 
-   (See above for finding the model name) in the folder `Source/[Mod-Name]/Models/[Category]<br>
+   (See above for finding the model name) in the folder `Source/[Mod-Name]/Models/[Category]`<br>
 
    Here's an example of a model config below:
    ```yaml
