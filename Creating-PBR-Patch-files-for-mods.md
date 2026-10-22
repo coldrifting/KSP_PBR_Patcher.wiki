@@ -246,7 +246,7 @@ Also, anywhere you see something like `[texture-name]` with brackets, that's a s
      create a config file that tells the game to use the new model file, 
      and add a patch for technicolor color zones
    - In the material, tc1 and tc2 are preset names defined in config files located at `[KSP GameData]/Technicolor/Swatches`
-   - Valid technicolor zones can be found at `[KSP GameData]/Technicolor/TechnicolorZones.cfg`. As of writing this, they are:
+   - Valid zone names can be found at `[KSP GameData]/Technicolor/TechnicolorZones.cfg`. As of writing this, they are:
      - main
      - shrouds
      - details
