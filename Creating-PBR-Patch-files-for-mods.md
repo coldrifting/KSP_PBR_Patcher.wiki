@@ -12,7 +12,7 @@ Essentially, there are 7 textures that need to be generated, which are then pack
 
 ### General Texturing Tips
 You'll want to edit various parts of the source images to make things look better with PBR rendering.
-The following is by no means a definitive how to, but I find that following the below guidelines gives me decent results:
+The following is by no means a definitive how to, but I find that following the guidelines below gives me decent results:
 - For the Diffuse map, I try to aim for a pixel value of about 135 grey for metal and team color-able areas.
   Boost saturation of areas that should have color, such as wires, up to 120, 
   and de-saturate any metal and team color areas to compensate for compression artifacts. 
