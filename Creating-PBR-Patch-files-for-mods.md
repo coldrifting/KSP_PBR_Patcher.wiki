@@ -110,7 +110,7 @@ Also, anywhere you see something like `[texture-name]` with brackets, that's a s
          image: Squad/Parts/Aero/airbrake/airbrake.dds
          channels: rgb 
    
-     # I recommend setting saturation to 0 for non-color parts to remove compression artifacts
+     # I recommend setting saturation to 0 for non-color parts to reduce the visibility of compression artifacts
      # A saturation percentage of 120 is a good default for parts with color
      - saturation:
          percent: 0
